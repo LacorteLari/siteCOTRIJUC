@@ -1,0 +1,24 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+RewriteBase /
+
+# Serve static files directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Routes without .php extension
+RewriteRule ^cargas/?$            cargas/index.php  [L,QSA]
+RewriteRule ^cargas/nova/?$       cargas/nova.php   [L,QSA]
+RewriteRule ^cargas/([0-9]+)/?$   cargas/detalhe.php?id=$1 [L,QSA]
+
+RewriteRule ^caminhoes/?$         caminhoes/index.php  [L,QSA]
+RewriteRule ^caminhoes/novo/?$    caminhoes/novo.php   [L,QSA]
+RewriteRule ^caminhoes/([0-9]+)/editar/?$ caminhoes/novo.php?id=$1 [L,QSA]
+
+RewriteRule ^motoristas/?$        motoristas/index.php   [L,QSA]
+RewriteRule ^motoristas/cadastro/?$ motoristas/cadastro.php [L,QSA]
+
+RewriteRule ^api/stats/?$         api/stats.php [L,QSA]
